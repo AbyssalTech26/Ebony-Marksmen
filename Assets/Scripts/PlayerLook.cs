@@ -10,11 +10,15 @@ public class PlayerLook : MonoBehaviour
 
     private float xRotation = 0f;
     private Vector2 lookInput;
-
     private float shakeDuration = 0f;
     private float shakeMagnitude = 0.1f;
     private float shakeFadeSpeed = 1.5f;
     private Vector3 initialCamPos;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
 
     void Start()
     {
