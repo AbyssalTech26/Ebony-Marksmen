@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
     public Transform groundCheck; // Check if the player is grounded
     public float groundDistance = 0.4f; // How far from the player can be from the ground to register them as grounded 
     public LayerMask groundMask; // Layer mask to identify ground objects
+    public AudioClip footStepSFX;
 
     private Rigidbody rb;
     private Vector2 moveInput;
@@ -19,6 +21,8 @@ public class PlayerMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         playerInput = new PlayerInput();
+
+        StartCoroutine(PlayFootStep());
     }
     void Update()
     {
@@ -53,6 +57,19 @@ public class PlayerMovement : MonoBehaviour
         Vector3 direction = transform.right * moveInput.x + transform.forward * moveInput.y;
         direction.Normalize();
         rb.linearVelocity = new Vector3(direction.x * moveSpeed, rb.linearVelocity.y, direction.z * moveSpeed);
+    }
+
+    IEnumerator PlayFootStep()
+    {
+        while(true)
+        {
+            if (rb.linearVelocity.magnitude > 0.1f && isGrounded)
+            {
+                AudioManager.Instance.PlaySFX(footStepSFX);
+            }
+            yield return new WaitForSeconds(0.5f);
+        }
+
     }
 } //3:04
 

@@ -7,6 +7,8 @@ public class Gun : MonoBehaviour
     public float fireRate = 0.15f; //Time between shots 
     public int magSize = 20;
 
+    public AudioClip shootingSFX;
+
     public GameObject bullet; //the bullet prefab that will spawn
     public Transform bulletSpawnPoint;
 
@@ -44,6 +46,8 @@ public class Gun : MonoBehaviour
 
         nextTimeToFire = Time.time + fireRate;
         currentAmmo--;
+
+        AudioManager.Instance.PlaySFX(shootingSFX, 0.25f);
 
         Instantiate(bullet, bulletSpawnPoint.position, bulletSpawnPoint.rotation); //Creation of a bullet object at the spawn point with the same rotation as the gun
         Instantiate(weaponFlash, bulletSpawnPoint.position, bulletSpawnPoint.rotation); //Creation of a weapon flash object at the spawn point with the same rotation as the gun
