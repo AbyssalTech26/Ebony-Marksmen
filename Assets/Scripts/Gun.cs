@@ -31,6 +31,7 @@ public class Gun : MonoBehaviour
         currentAmmo = magSize;
         initialPosition = transform.localPosition;
         initialRotation = transform.localRotation;
+        UIManager.Instance.ammoText.text = currentAmmo.ToString();
     }
 
     public void Shoot()
@@ -46,10 +47,13 @@ public class Gun : MonoBehaviour
 
         nextTimeToFire = Time.time + fireRate;
         currentAmmo--;
+        UIManager.Instance.ammoText.text = currentAmmo.ToString();
 
         AudioManager.Instance.PlaySFX(shootingSFX, 0.25f);
 
-        Instantiate(bullet, bulletSpawnPoint.position, bulletSpawnPoint.rotation); //Creation of a bullet object at the spawn point with the same rotation as the gun
+        Quaternion adjustRotation = bulletSpawnPoint.rotation * Quaternion.Euler(6f, 3f, 0f);
+
+        Instantiate(bullet, bulletSpawnPoint.position, adjustRotation); //Creation of a bullet object at the spawn point with the same rotation as the gun
         Instantiate(weaponFlash, bulletSpawnPoint.position, bulletSpawnPoint.rotation); //Creation of a weapon flash object at the spawn point with the same rotation as the gun
 
         StopCoroutine(nameof(Recoil));
@@ -82,6 +86,7 @@ public class Gun : MonoBehaviour
         }
 
         currentAmmo = magSize; //sets the current ammo to the max amount after reloading
+        UIManager.Instance.ammoText.text = currentAmmo.ToString();
         isReloading = false;
     }
 
@@ -119,6 +124,7 @@ public class Gun : MonoBehaviour
 
     public void Drop()
     {
+        UIManager.Instance.ammoText.text = "";
         Instantiate(droppedWeapon, transform.position, transform.rotation);
         Destroy(gameObject);
     }
