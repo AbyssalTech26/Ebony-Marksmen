@@ -74,11 +74,7 @@ public class Enemy : MonoBehaviour
 
     void Die()
     {
-        if (!this.enabled) return;
-
-        rb.freezeRotation = false; //Enemy falls over
-        transform.rotation = Quaternion.Euler(transform.rotation.x, transform.rotation.y, transform.rotation.z + 5f); // 
-        this.enabled = false; // Enemy script is no longer active
+        Destroy(gameObject);
     }
 
     IEnumerator Blink()
