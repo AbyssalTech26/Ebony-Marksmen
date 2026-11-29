@@ -20,6 +20,7 @@ public class PlayerHealth : MonoBehaviour
         PlayerLook.Instance.AddShake(0.1f, 0.25f); //When player looses health, screen shake will last 0.1 seconds with a mgnitude of 0.25
         UIManager.Instance.InstantiateHitUI();
         AudioManager.Instance.PlaySFX(hitSFX);
+        UIManager.Instance.SetHealthValue(health);
 
         if (health <= 0)
         {
